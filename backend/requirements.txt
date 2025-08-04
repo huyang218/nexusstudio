@@ -1,0 +1,36 @@
+# My Tools Assistant Backend Dependencies
+# Python 3.8+ required
+
+# Web Framework
+Flask==2.3.3
+Flask-CORS==4.0.0
+Flask-JWT-Extended==4.5.3
+
+# HTTP Client
+requests==2.31.0
+
+# Automation & RPA
+selenium==4.15.2
+pyautogui==0.9.54
+
+# Security & Encryption
+cryptography==41.0.7
+
+# Environment & Configuration
+python-dotenv==1.0.0
+
+# System Utilities
+psutil==5.9.6
+
+# Task Scheduling
+schedule==1.2.0
+
+# Logging
+loguru==0.7.2
+
+# Data Validation
+pydantic==2.5.0
+
+# API Framework (Alternative)
+fastapi==0.104.1
+uvicorn==0.24.0 

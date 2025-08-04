@@ -1,0 +1,76 @@
+{
+  "name": "nexus-studio",
+  "version": "1.0.0",
+  "description": "A modular tool assistant with Electron frontend and Python backend",
+  "main": "electron/main.js",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "electron": "wait-on tcp:3000 && electron electron/main.js",
+    "electron:prod": "NODE_ENV=production electron electron/main.js",
+    "start:prod": "npm run build && npm run electron:prod",
+    "electron:dev": "concurrently \"npm run dev\" \"npm run electron\"",
+    "electron:build": "npm run build && electron-builder",
+    "preview": "vite preview",
+    "install:frontend": "npm install",
+    "install:backend": "cd backend && pip install -r requirements.txt",
+    "start:backend": "cd backend && python app.py",
+    "start:frontend": "npm run dev",
+    "start:electron": "npm run electron:dev"
+  },
+  "dependencies": {
+    "axios": "^1.4.0",
+    "electron-store": "^8.1.0",
+    "element-plus": "^2.3.8",
+    "pinia": "^2.1.6",
+    "vue": "^3.3.4",
+    "vue-router": "^4.2.4"
+  },
+  "devDependencies": {
+    "@types/node": "^20.4.5",
+    "@vitejs/plugin-vue": "^4.2.3",
+    "concurrently": "^8.2.0",
+    "electron": "^25.3.1",
+    "electron-builder": "^24.13.3",
+    "typescript": "^5.0.2",
+    "vite": "^4.4.5",
+    "vue-tsc": "^1.8.5",
+    "wait-on": "^7.0.1"
+  },
+  "engines": {
+    "node": ">=16.0.0",
+    "npm": ">=8.0.0"
+  },
+  "build": {
+    "appId": "com.nexusstudio.app",
+    "productName": "Nexus Studio",
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "dist/**/*",
+      "dist-electron/**/*",
+      "node_modules/**/*"
+    ],
+    "mac": {
+      "category": "public.app-category.productivity"
+    },
+    "win": {
+      "target": "nsis"
+    },
+    "linux": {
+      "target": "AppImage"
+    }
+  },
+  "keywords": [
+    "electron",
+    "vue",
+    "python",
+    "automation",
+    "rpa",
+    "api",
+    "tools"
+  ],
+  "author": "My Tools Team",
+  "license": "MIT"
+}

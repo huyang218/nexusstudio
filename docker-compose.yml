@@ -1,0 +1,38 @@
+version: '3.8'
+
+services:
+  my-tools-backend:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: my-tools-backend
+    ports:
+      - "5001:5001"
+    environment:
+      - FLASK_ENV=production
+      - FLASK_APP=app.py
+    volumes:
+      - ./backend:/app/backend
+      - my-tools-data:/app/data
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:5001/"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+
+  my-tools-frontend:
+    build:
+      context: .
+      dockerfile: Dockerfile.frontend
+    container_name: my-tools-frontend
+    ports:
+      - "3000:3000"
+    environment:
+      - VITE_API_BASE_URL=http://localhost:5001
+    depends_on:
+      - my-tools-backend
+    restart: unless-stopped
+
+volumes:
+  my-tools-data: 
