@@ -93,8 +93,8 @@ def create_app():
                       static_url_path='')
     CORS(flask_app)
     
-    # 注册后端API路由
-    flask_app.register_blueprint(app_module.api_bp, url_prefix='/api')
+    # 导入并注册所有路由
+    import app
     
     # 前端路由处理
     @flask_app.route('/')
@@ -177,7 +177,7 @@ a = Analysis(
         ('modules', 'modules'),
         ('utils', 'utils'),
         ('static', 'static'),
-        ('app_modified.py', '.'),
+        ('app.py', '.'),
     ],
     hiddenimports=[
         'flask',
