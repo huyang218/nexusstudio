@@ -52,7 +52,7 @@ mkdir -p "$MACOS_DIR" "$RESOURCES_DIR"
 
 # 复制可执行文件
 echo "3. 创建应用包..."
-cp "$DIST_DIR/my-tools-unified/MyToolsAssistant" "$MACOS_DIR/"
+cp "$DIST_DIR/my-tools-unified/MyToolsAssistant" "$MACOS_DIR/Nexus Studio"
 
 # 创建Info.plist
 cat > "$CONTENTS_DIR/Info.plist" << 'EOF'
@@ -61,7 +61,7 @@ cat > "$CONTENTS_DIR/Info.plist" << 'EOF'
 <plist version="1.0">
 <dict>
     <key>CFBundleExecutable</key>
-    <string>MyToolsAssistant</string>
+    <string>Nexus Studio</string>
     <key>CFBundleIdentifier</key>
     <string>com.nexusstudio.app</string>
     <key>CFBundleName</key>
@@ -112,17 +112,17 @@ SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 cd "$SCRIPT_DIR"
 
 # 检查可执行文件
-if [ ! -f "./MyToolsAssistant" ]; then
+if [ ! -f "./Nexus Studio" ]; then
     echo "❌ 错误: 未找到可执行文件"
     exit 1
 fi
 
 # 设置执行权限
-chmod +x "./MyToolsAssistant"
+chmod +x "./Nexus Studio"
 
 # 启动应用
 echo "启动 Nexus Studio..."
-"./MyToolsAssistant"
+"./Nexus Studio"
 EOF
 
 chmod +x "$MACOS_DIR/start.sh"
@@ -149,7 +149,7 @@ if [ -d "/Applications/Nexus Studio.app" ]; then
     chown -R root:wheel "/Applications/Nexus Studio.app"
     
     # 设置可执行文件权限
-    chmod +x "/Applications/Nexus Studio.app/Contents/MacOS/MyToolsAssistant"
+    chmod +x "/Applications/Nexus Studio.app/Contents/MacOS/Nexus Studio"
     chmod +x "/Applications/Nexus Studio.app/Contents/MacOS/start.sh"
 fi
 
